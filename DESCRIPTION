@@ -1,0 +1,12 @@
+Package: mixregime
+Type: Package
+Title: Gaussian Hidden States with Log Domain Inference
+Version: 0.1.0
+Authors@R: person("Vishal", "Ranaut", role = c("aut", "cre"),
+    email = "49563231+vishalranaut@users.noreply.github.com")
+Description: Infer latent regimes, decode a most likely path and estimate Gaussian emissions from a time series.
+    A log-domain forward and backward recursion produces smoothed state probabilities and expected transition counts. A separate max-product pass decodes the best complete path.
+License: Apache License (== 2.0)
+Encoding: UTF-8
+Depends: R (>= 4.2.0)
+Imports: stats
