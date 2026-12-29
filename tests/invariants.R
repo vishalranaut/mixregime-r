@@ -15,3 +15,9 @@ stopifnot(all(diff(a$trace) >= 0), max(abs(a$mu - c(-3, 3))) < .6,
           all(infer_states(c(100, 200), diag(2), mu, s, c(1, 0))$path == 1),
           infer_states(0, matrix(1), 0, 1)$path == 1,
           inherits(try(infer_states(x, A, mu, c(-1, 1)), silent = TRUE), "try-error"))
+
+flip <- matrix(c(0, 1, 1, 0), 2)
+forced <- infer_states(rep(0, 4), flip, c(-1, 1), c(1, 1), c(1, 0))
+stopifnot(all(forced$path == c(1, 2, 1, 2)),
+          max(abs(forced$counts - matrix(c(0, 1, 2, 0), 2))) < 1e-10,
+          all(forced$probability[, 1] == c(1, 0, 1, 0)))
